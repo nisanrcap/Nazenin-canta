@@ -398,3 +398,211 @@ body[data-page="stats"] .row > .col-lg-6:last-child{
   .chart-box{ height: 240px; }
   .chart-box.tall{ height: 280px; }
 }
+
+/* ---------- 13. ILETISIM SAYFASI ---------- */
+.iletisim_ust_bolum{
+  padding: 150px 0 40px;
+}
+.iletisim_alt_bolum{
+  padding: 10px 0 80px;
+}
+.iletisim_aciklama{
+  max-width: 640px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.iletisim_kart{
+  height: 100%;
+  background: var(--renk-beyaz);
+  border: 1px solid var(--renk-acik);
+  border-radius: 12px;
+  padding: 30px 28px;
+  box-shadow: 0 10px 30px rgba(59,39,39,.06);
+}
+.iletisim_kart h3{
+  font-family: var(--font-baslik);
+  font-size: 24px;
+  color: var(--renk-yazi);
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--renk-acik);
+}
+
+/* Iletisim Bilgileri Listesi */
+.iletisim_liste{
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+}
+.iletisim_liste li{
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.iletisim_ikon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--renk-zemin);
+  color: var(--renk-ana-koyu);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.iletisim_liste strong{
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--renk-yazi);
+}
+.iletisim_liste span,
+.iletisim_liste a{
+  font-size: 14px;
+  color: var(--renk-yazi-soluk);
+}
+.iletisim_liste a:hover{
+  color: var(--renk-ana-koyu);
+  text-decoration: underline;
+}
+
+.iletisim_sosyal{
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+.iletisim_sosyal a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--renk-acik);
+  color: var(--renk-ana-koyu);
+  transition: all .2s ease;
+}
+.iletisim_sosyal a:hover{
+  background: var(--renk-ana-koyu);
+  border-color: var(--renk-ana-koyu);
+  color: var(--renk-beyaz);
+}
+
+/* Form Alanlari */
+.iletisim_form label{
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--renk-yazi);
+  margin-bottom: 6px;
+}
+.form_girdi{
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--renk-acik);
+  border-radius: 8px;
+  background: var(--renk-zemin);
+  font-family: var(--font-metin);
+  font-size: 14px;
+  color: var(--renk-yazi);
+  transition: border-color .2s ease, background .2s ease;
+}
+.form_girdi:focus{
+  background: var(--renk-beyaz);
+  border-color: var(--renk-ana-koyu);
+  outline: none;
+}
+.form_metin{
+  resize: vertical;
+  min-height: 120px;
+}
+.button_gonder{
+  padding: 12px 30px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--renk-ana-koyu);
+  color: var(--renk-beyaz);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: background .2s ease;
+}
+.button_gonder:hover{
+  background: var(--renk-yazi);
+}
+.form_geri_bildirim{
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--renk-ana-koyu);
+}
+
+/* Sikca Sorulan Sorular (Akordeon) */
+.sss_oge{
+  border-bottom: 1px solid var(--renk-acik);
+}
+.sss_oge:last-child{
+  border-bottom: 0;
+}
+.sss_soru{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-metin);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--renk-yazi);
+}
+.sss_soru i{
+  color: var(--renk-ana-koyu);
+  transition: transform .25s ease;
+}
+.sss_oge.acik .sss_soru i{
+  transform: rotate(180deg);
+}
+.sss_cevap{
+  display: none;
+  padding: 0 4px 16px;
+}
+.sss_oge.acik .sss_cevap{
+  display: block;
+}
+.sss_cevap p{
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Harita Cercevesi */
+.harita_cerceve{
+  width: 100%;
+  height: 290px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--renk-acik);
+}
+.harita_cerceve iframe{
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 991.98px){
+  .iletisim_ust_bolum{ padding-top: 115px; }
+}
+@media (max-width: 767.98px){
+  .iletisim_kart{ padding: 22px 18px; }
+  .harita_cerceve{ height: 240px; }
+}

@@ -343,3 +343,42 @@
 		drawNazeninCharts();
 	}
 })();
+
+
+/* ==========================================================
+   js/iletisim.js - Iletisim sayfasi SSS akordeon ve form islemleri
+   ========================================================== */
+(function () {
+	'use strict';
+
+	// 1. Sikca Sorulan Sorular (Akordeon)
+	var faqItems = document.querySelectorAll('#nazeninFaq .sss_soru');
+	faqItems.forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var parent = btn.parentElement;
+			var isOpen = parent.classList.contains('acik');
+
+			document.querySelectorAll('#nazeninFaq .sss_oge').forEach(function (item) {
+				item.classList.remove('acik');
+				item.querySelector('.sss_soru').setAttribute('aria-expanded', 'false');
+			});
+
+			if (!isOpen) {
+				parent.classList.add('acik');
+				btn.setAttribute('aria-expanded', 'true');
+			}
+		});
+	});
+
+	// 2. Iletisim Formu Gonderim Bildirimi
+	var form = document.getElementById('nazeninContactForm');
+	var feedback = document.getElementById('contactFeedback');
+	if (form && feedback) {
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var name = document.getElementById('cName').value.trim();
+			feedback.textContent = 'Teşekkürler ' + name + ', mesajınız başarıyla alındı. En kısa sürede dönüş yapacağız.';
+			form.reset();
+		});
+	}
+})();

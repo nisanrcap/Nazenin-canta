@@ -1,304 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-<title>Contact</title>
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="description" content="Wish shop project">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
-<link href="plugins/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
-<link rel="stylesheet" type="text/css" href="styles/contact.css">
-<link rel="stylesheet" type="text/css" href="styles/contact_responsive.css">
+	<title>İletişim · Nazenin Çanta</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="description" content="Nazenin Çanta iletişim bilgileri, atölye adresi ve müşteri destek formu.">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
+	<link href="plugins/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" type="text/css" href="styles/main_styles.css">
+	<link rel="stylesheet" type="text/css" href="styles/responsive.css">
+	<link rel="stylesheet" type="text/css" href="styles/nazenin.css">
 </head>
-<body>
 
-<div class="super_container">
-	
-	<!-- Header -->
+<body data-page="contact" data-nav="contact">
 
-	<header class="header">
-		<div class="header_inner d-flex flex-row align-items-center justify-content-start">
-			<div class="logo"><a href="#">Wish</a></div>
-			<nav class="main_nav">
-				<ul>
-					<li><a href="index.html">home</a></li>
-					<li><a href="categories.html">clothes</a></li>
-					<li><a href="categories.html">accessories</a></li>
-					<li><a href="categories.html">lingerie</a></li>
-					<li><a href="contact.html">contact</a></li>
-				</ul>
-			</nav>
-			<div class="header_content ml-auto">
-				<div class="search header_search">
-					<form action="#">
-						<input type="search" class="search_input" required="required">
-						<button type="submit" id="search_button" class="search_button"><img src="images/magnifying-glass.svg" alt=""></button>
-					</form>
-				</div>
-				<div class="shopping">
-					<!-- Cart -->
-					<a href="#">
-						<div class="cart">
-							<img src="images/shopping-bag.svg" alt="">
-							<div class="cart_num_container">
-								<div class="cart_num_inner">
-									<div class="cart_num">1</div>
-								</div>
-							</div>
-						</div>
-					</a>
-					<!-- Star -->
-					<a href="#">
-						<div class="star">
-							<img src="images/star.svg" alt="">
-							<div class="star_num_container">
-								<div class="star_num_inner">
-									<div class="star_num">0</div>
-								</div>
-							</div>
-						</div>
-					</a>
-					<!-- Avatar -->
-					<a href="#">
-						<div class="avatar">
-							<img src="images/avatar.svg" alt="">
-						</div>
-					</a>
-				</div>
-			</div>
+	<div class="super_container">
 
-			<div class="burger_container d-flex flex-column align-items-center justify-content-around menu_mm"><div></div><div></div><div></div></div>
-		</div>
-	</header>
+		<div id="site-header"></div>
 
-	<!-- Menu -->
+		<main id="main" class="iletisim_sayfa">
+			<!-- Üst Başlık, İletişim Bilgileri ve Form -->
+			<section class="iletisim_ust_bolum">
+				<div class="container">
+					<div class="icerik_ust">Bize Ulaşın</div>
+					<h1 class="icerik_baslik">İletişim</h1>
+					<p class="iletisim_aciklama">El işçiliği çantalarımız, özel sipariş talepleriniz veya teslimat süreçleri hakkında sorularınız için bize dilediğiniz zaman yazabilirsiniz.</p>
 
-	<div class="menu d-flex flex-column align-items-end justify-content-start text-right menu_mm trans_400">
-		<div class="menu_close_container"><div class="menu_close"><div></div><div></div></div></div>
-		<div class="logo menu_mm"><a href="#">Wish</a></div>
-		<div class="search">
-			<form action="#">
-				<input type="search" class="search_input menu_mm" required="required">
-				<button type="submit" id="search_button" class="search_button menu_mm"><img class="menu_mm" src="images/magnifying-glass.svg" alt=""></button>
-			</form>
-		</div>
-		<nav class="menu_nav">
-			<ul class="menu_mm">
-				<li class="menu_mm"><a href="index.html">home</a></li>
-				<li class="menu_mm"><a href="#">clothes</a></li>
-				<li class="menu_mm"><a href="#">accessories</a></li>
-				<li class="menu_mm"><a href="#">lingerie</a></li>
-				<li class="menu_mm"><a href="#">contact</a></li>
-			</ul>
-		</nav>
-	</div>
-
-	<!-- Home -->
-
-	<div class="home">
-		<div class="home_background parallax-window" data-parallax="scroll" data-image-src="images/contact.jpg" data-speed="0.8"></div>
-		<div class="container">
-			<div class="row">
-				<div class="col">
-					<div class="home_container">
-						<div class="home_content">
-							<div class="home_title">Contact</div>
-							<div class="breadcrumbs">
-								<ul>
-									<li><a href="index.html">Home</a></li>
-									<li>Contact</li>
+					<div class="row mt-4">
+						<!-- Sol Sütun: İletişim Bilgileri -->
+						<div class="col-lg-5 mb-4">
+							<div class="iletisim_kart">
+								<h3>Atölye &amp; İletişim</h3>
+								<ul class="iletisim_liste">
+									<li>
+										<span class="iletisim_ikon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+										<div>
+											<strong>Atölye Adresi</strong>
+											<span>Gebze / Kocaeli</span>
+										</div>
+									</li>
+									<li>
+										<span class="iletisim_ikon"><i class="fa fa-envelope-o" aria-hidden="true"></i></span>
+										<div>
+											<strong>E-posta</strong>
+											<a href="mailto:info@nazenincanta.com">info@nazenincanta.com</a>
+										</div>
+									</li>
+									<li>
+										<span class="iletisim_ikon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+										<div>
+											<strong>Telefon</strong>
+											<a href="tel:+902620000000">+90 000 000 00 00</a>
+										</div>
+									</li>
+									<li>
+										<span class="iletisim_ikon"><i class="fa fa-clock-o" aria-hidden="true"></i></span>
+										<div>
+											<strong>Çalışma Saatleri</strong>
+											<span>Hafta içi 09.00 – 18.00</span>
+										</div>
+									</li>
 								</ul>
+
+								<div class="iletisim_sosyal">
+									<a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+									<a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+									<a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+									<a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa fa-pinterest-p" aria-hidden="true"></i></a>
+								</div>
+							</div>
+						</div>
+
+						<!-- Sağ Sütun: İletişim Formu -->
+						<div class="col-lg-7 mb-4">
+							<div class="iletisim_kart">
+								<h3>Mesaj Gönderin</h3>
+								<form id="nazeninContactForm" class="iletisim_form">
+									<div class="row">
+										<div class="col-md-6 mb-3">
+											<label for="cName">Adınız Soyadınız *</label>
+											<input type="text" id="cName" class="form_girdi" placeholder="Örn: Ayşe Yılmaz" required>
+										</div>
+										<div class="col-md-6 mb-3">
+											<label for="cEmail">E-posta Adresiniz *</label>
+											<input type="email" id="cEmail" class="form_girdi" placeholder="ornek@eposta.com" required>
+										</div>
+									</div>
+									<div class="mb-3">
+										<label for="cSubject">Konu</label>
+										<input type="text" id="cSubject" class="form_girdi" placeholder="Sipariş, ürün bilgisi veya öneri">
+									</div>
+									<div class="mb-3">
+										<label for="cMessage">Mesajınız *</label>
+										<textarea id="cMessage" class="form_girdi form_metin" rows="5" placeholder="Mesajınızı buraya yazabilirsiniz..." required></textarea>
+									</div>
+									<button type="submit" class="button_gonder">Mesajı Gönder</button>
+									<p id="contactFeedback" class="form_geri_bildirim" role="status" aria-live="polite"></p>
+								</form>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</div>
-	</div>
+			</section>
 
-	<!-- Google Map -->
-		
-	<div class="map">
-		<div id="google_map" class="google_map">
-			<div class="map_container">
-				<div id="map"></div>
-			</div>
-		</div>
-	</div>
-	
-	<!-- Contact Form -->
+			<!-- Sıkça Sorulan Sorular & Harita -->
+			<section class="iletisim_alt_bolum">
+				<div class="container">
+					<div class="row">
+						<!-- Sıkça Sorulan Sorular -->
+						<div class="col-lg-6 mb-4">
+							<div class="iletisim_kart">
+								<h3>Sıkça Sorulan Sorular</h3>
+								<div class="sss_liste" id="nazeninFaq">
+									<div class="sss_oge acik">
+										<button type="button" class="sss_soru" aria-expanded="true">
+											<span>Çantalarınız el işçiliğiyle mi üretiliyor?</span>
+											<i class="fa fa-angle-down" aria-hidden="true"></i>
+										</button>
+										<div class="sss_cevap">
+											<p>Evet, tüm omuz, el, sırt çantası ve cüzdan modellerimiz Gebze'deki atölyemizde seçilmiş malzemelerle elde kesilip dikilerek üretilmektedir.</p>
+										</div>
+									</div>
 
-	<div class="contact">
-		<div class="container">
-			<div class="row">
-				<div class="col">
-					<div class="review_form_container">
-						<div class="review_form_title">get in touch</div>
-						<div class="review_form_content">
-							<form action="#" id="review_form" class="review_form">
-								<div class="d-flex flex-md-row flex-column align-items-start justify-content-between">
-									<input type="text" class="review_form_input" placeholder="Name" required="required">
-									<input type="email" class="review_form_input" placeholder="E-mail" required="required">
-									<input type="text" class="review_form_input" placeholder="Subject">
-								</div>
-								<textarea class="review_form_text" name="review_form_text" placeholder="Message"></textarea>
-								<button type="submit" class="review_form_button">send message</button>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+									<div class="sss_oge">
+										<button type="button" class="sss_soru" aria-expanded="false">
+											<span>Kargo süresi ve teslimat koşulları nelerdir?</span>
+											<i class="fa fa-angle-down" aria-hidden="true"></i>
+										</button>
+										<div class="sss_cevap">
+											<p>Stokta bulunan ürünlerimiz 1–2 iş günü içinde kargoya teslim edilir ve Türkiye'nin 81 iline özenli hediye paketlemesiyle gönderilir.</p>
+										</div>
+									</div>
 
-	<!-- Contact Text -->
-
-	<div class="contact_text">
-		<div class="container">
-			<div class="row">
-
-				<!-- Contact Info -->
-				<div class="col-lg-5">
-
-					<div class="contact_info">
-						<div class="contact_title">contact info</div>
-						<div class="contact_info_content">
-							<ul>
-								<li>
-									<div class="contact_info_icon"><img src="images/contact_info_1.png" alt=""></div>
-									<div class="contact_info_text">Rosia Road, no67, Gibraltar UK</div>
-								</li>
-								<li>
-									<div class="contact_info_icon"><img src="images/contact_info_2.png" alt=""></div>
-									<div class="contact_info_text">office@yourbusiness.com</div>
-								</li>
-								<li>
-									<div class="contact_info_icon"><img src="images/contact_info_3.png" alt=""></div>
-									<div class="contact_info_text">+45 7703 29293 34</div>
-								</li>
-							</ul>
-						</div>
-						<div class="contact_info_social">
-							<ul>
-								<li><a href="#"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-reddit-alien" aria-hidden="true"></i></a></li>
-								<li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-							</ul>
-						</div>
-					</div>
-				</div>
-
-				<!-- FAQ -->
-				<div class="col-lg-7">
-					<div class="faq">
-						<div class="contact_title">faq</div>
-						<div class="faq_content">
-
-							<!-- Accordions -->
-							<div class="accordions">
-
-								<div class="accordion_container">
-									<div class="accordion d-flex flex-row align-items-center"><div>Lorem ipsum dolor sit amet, consectetur?</div></div>
-									<div class="accordion_panel">
-										<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quis quam ipsum. Pellentesque consequat tellus non tortor tempus, id egestas elit iaculis. Proin eu dui porta, pretium metus vitae, pharetra odio. Sed ac mi commodo, pellentesque erat eget, accumsan justo.</p>
+									<div class="sss_oge">
+										<button type="button" class="sss_soru" aria-expanded="false">
+											<span>İade ve değişim yapabilir miyim?</span>
+											<i class="fa fa-angle-down" aria-hidden="true"></i>
+										</button>
+										<div class="sss_cevap">
+											<p>Kullanılmamış ve orijinal ambalajı bozulmamış ürünlerinizi teslim tarihinden itibaren 14 gün içinde ücretsiz olarak değiştirebilir veya iade edebilirsiniz.</p>
+										</div>
 									</div>
 								</div>
-
-								<div class="accordion_container">
-									<div class="accordion d-flex flex-row align-items-center"><div>Ipsum dolor sit amet, consectetur?</div></div>
-									<div class="accordion_panel">
-										<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quis quam ipsum. Pellentesque consequat tellus non tortor tempus, id egestas elit iaculis. Proin eu dui porta, pretium metus vitae, pharetra odio. Sed ac mi commodo, pellentesque erat eget, accumsan justo.</p>
-									</div>
-								</div>
-
-								<div class="accordion_container">
-									<div class="accordion d-flex flex-row align-items-center active"><div>Proin eu dui porta, pretium metus vitae?</div></div>
-									<div class="accordion_panel">
-										<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla quis quam ipsum. Pellentesque consequat tellus non tortor tempus, id egestas elit iaculis. Proin eu dui porta, pretium metus vitae, pharetra odio. Sed ac mi commodo, pellentesque erat eget, accumsan justo.</p>
-									</div>
-								</div>
-
 							</div>
+						</div>
 
+						<!-- Konum Haritası -->
+						<div class="col-lg-6 mb-4">
+							<div class="iletisim_kart harita_kart">
+								<h3>Atölye Konumumuz</h3>
+								<div class="harita_cerceve">
+									<iframe
+										title="Nazenin Çanta Gebze Atölye Konumu"
+										src="https://www.openstreetmap.org/export/embed.html?bbox=29.3800%2C40.7750%2C29.4800%2C40.8250&amp;layer=mapnik&amp;marker=40.8028%2C29.4307"
+										loading="lazy"
+										referrerpolicy="no-referrer-when-downgrade">
+									</iframe>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</div>
+			</section>
+		</main>
+
+		<div id="site-footer"></div>
+
 	</div>
 
-	<!-- Newsletter -->
+	<script src="js/jquery-3.2.1.min.js"></script>
+	<script src="styles/bootstrap4/popper.js"></script>
+	<script src="styles/bootstrap4/bootstrap.min.js"></script>
+	<script src="js/layout.js"></script>
+	<script src="js/data.js"></script>
+	<script src="js/site.js"></script>
+	<script src="js/iletisim.js"></script>
 
-	<div class="newsletter">
-		<div class="newsletter_content">
-			<div class="newsletter_image" style="background-image:url(images/newsletter.jpg)"></div>
-			<div class="container">
-				<div class="row newsletter_row">
-					<div class="col">
-						<div class="section_title_container text-center">
-							<div class="section_subtitle">only the best</div>
-							<div class="section_title">subscribe for a 20% discount</div>
-						</div>
-					</div>
-				</div>
-				<div class="row newsletter_container">
-					<div class="col-lg-10 offset-lg-1">
-						<div class="newsletter_form_container">
-							<form action="#">
-								<input type="email" class="newsletter_input" required="required" placeholder="E-mail here">
-								<button type="submit" class="newsletter_button">subscribe</button>
-							</form>
-						</div>
-						<div class="newsletter_text">Integer ut imperdiet erat. Quisque ultricies lectus tellus, eu tristique magna pharetra nec. Fusce vel lorem libero. Integer ex mi, facilisis sed nisi ut, vestib ulum ultrices nulla. Aliquam egestas tempor leo.</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Footer -->
-
-	<footer class="footer">
-		<div class="container">
-			<div class="row">
-				<div class="col text-center">
-					<div class="footer_logo"><a href="#">Wish</a></div>
-					<nav class="footer_nav">
-						<ul>
-							<li><a href="index.html">home</a></li>
-							<li><a href="categories.html">clothes</a></li>
-							<li><a href="categories.html">accessories</a></li>
-							<li><a href="categories.html">lingerie</a></li>
-							<li><a href="contact.html">contact</a></li>
-						</ul>
-					</nav>
-					<div class="footer_social">
-						<ul>
-							<li><a href="#"><i class="fa fa-pinterest" aria-hidden="true"></i></a></li>
-							<li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-							<li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
-							<li><a href="#"><i class="fa fa-reddit-alien" aria-hidden="true"></i></a></li>
-							<li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-						</ul>
-					</div>
-					<div class="copyright"><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></div>
-				</div>
-			</div>
-		</div>
-	</footer>
-</div>
-
-<script src="js/jquery-3.2.1.min.js"></script>
-<script src="styles/bootstrap4/popper.js"></script>
-<script src="styles/bootstrap4/bootstrap.min.js"></script>
-<script src="plugins/easing/easing.js"></script>
-<script src="plugins/parallax-js-master/parallax.min.js"></script>
-<script src="https://maps.googleapis.com/maps/api/js?v=3.exp&key=AIzaSyCIwF204lFZg1y4kPSIhKaHEXMLYxxuMhA"></script>
-<script src="js/contact_custom.js"></script>
 </body>
 </html>
