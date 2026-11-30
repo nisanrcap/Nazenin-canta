@@ -304,3 +304,159 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   .icerik_baslik{ font-size: 28px; }
   .icerik_rakam{ font-size: 38px; }
 }
+
+/* ---------- 12. SAYILARLA NAZENİN ---------- */
+/* =========================================================
+   Nazenin Çanta - Rakamlarla Nazenin Sayfası
+   ========================================================= */
+
+:root {
+	--nz-bg: #faf6f0;
+	--nz-strip-bg: #dcb8b9;
+	--nz-strip-num: #7c5859;
+	--nz-strip-label: #2f2424;
+	--nz-card: #ffffff;
+	--nz-ink: #2c221e;
+	--nz-muted: #7a6d66;
+	--nz-accent: #9c6b4e;
+	--nz-border: #e8dcc8;
+	--nz-shadow: 0 10px 30px rgba(44, 34, 30, 0.06);
+}
+
+body[data-page="stats"] {
+	font-family: 'Poppins', sans-serif;
+	color: var(--nz-ink);
+	background-color: var(--nz-bg);
+}
+
+/* Sabit üst menünün altında kalmaması için üst boşluk */
+body[data-page="stats"] #main {
+	padding-top: 96px;
+}
+
+/* Sayaç Bandı */
+.stats-strip {
+	background-color: var(--nz-strip-bg);
+	padding: 82px 0;
+}
+
+.stats-strip .stat-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.stats-strip .stat-num {
+	font-family: 'Playfair Display', serif;
+	font-size: 3.1rem;
+	font-weight: 500;
+	line-height: 1.1;
+	color: var(--nz-strip-num);
+	margin-bottom: 10px;
+	font-variant-numeric: tabular-nums;
+}
+
+.stats-strip .stat-label {
+	font-family: 'Poppins', sans-serif;
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--nz-strip-label);
+}
+
+/* Grafikler Bölümü */
+body[data-page="stats"] .section.alt {
+	padding: 64px 0 80px;
+	background-color: var(--nz-bg);
+}
+
+.chart-card {
+	background: var(--nz-card);
+	border: 1px solid var(--nz-border);
+	border-radius: 16px;
+	padding: 26px 24px;
+	height: 100%;
+	box-shadow: var(--nz-shadow);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.chart-card:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 14px 36px rgba(44, 34, 30, 0.1);
+}
+
+.chart-card h3 {
+	font-family: 'Playfair Display', serif;
+	font-weight: 600;
+	font-size: 1.32rem;
+	color: var(--nz-ink);
+	margin: 0 0 4px;
+}
+
+.chart-card .cap {
+	font-size: 0.85rem;
+	color: var(--nz-muted);
+	margin: 0 0 20px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--nz-border);
+}
+
+.chart-box {
+	position: relative;
+	width: 100%;
+	height: 290px;
+}
+
+.chart-box.tall {
+	height: 340px;
+}
+
+.chart-box canvas {
+	width: 100% !important;
+	height: 100% !important;
+}
+
+body[data-page="stats"] .row > .col-lg-6:last-child {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 991.98px) {
+	body[data-page="stats"] #main {
+		padding-top: 80px;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.stats-strip {
+		padding: 54px 0;
+	}
+
+	.stats-strip .stat-num {
+		font-size: 2.35rem;
+	}
+
+	.stats-strip .stat-label {
+		font-size: 0.72rem;
+	}
+
+	body[data-page="stats"] .section.alt {
+		padding: 44px 0 60px;
+	}
+
+	.chart-card {
+		padding: 20px 18px;
+		border-radius: 12px;
+	}
+
+	.chart-box {
+		height: 240px;
+	}
+
+	.chart-box.tall {
+		height: 280px;
+	}
+}
