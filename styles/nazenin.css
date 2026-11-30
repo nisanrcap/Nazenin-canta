@@ -606,3 +606,239 @@ body[data-page="stats"] .row > .col-lg-6:last-child{
   .iletisim_kart{ padding: 22px 18px; }
   .harita_cerceve{ height: 240px; }
 }
+
+/* ---------- 14. SEPET SAYFASI ---------- */
+.sepet_sayfa{
+  padding-top: 96px;
+}
+
+/* Ust Banner */
+.sepet_banner{
+  background: #EEDCCB;
+  padding: 58px 0 54px;
+  text-align: center;
+}
+.sepet_banner h1{
+  font-family: var(--font-baslik);
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--renk-yazi);
+  margin: 0 0 8px;
+}
+.sepet_yol{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--renk-yazi-soluk);
+}
+.sepet_yol a{
+  color: var(--renk-yazi-soluk);
+}
+.sepet_yol a:hover{
+  color: var(--renk-ana-koyu);
+}
+
+/* Govde Alani */
+.sepet_govde{
+  padding: 72px 0 96px;
+  min-height: 440px;
+}
+
+/* Bos Sepet Gorunumu */
+.sepet_bos_alan{
+  text-align: center;
+  padding: 28px 16px 36px;
+}
+.sepet_bos_ikon{
+  font-size: 42px;
+  color: #C79A93;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+.sepet_bos_alan h2{
+  font-family: var(--font-baslik);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--renk-yazi);
+  margin: 0 0 8px;
+}
+.sepet_bos_alan p{
+  font-size: 14px;
+  color: var(--renk-yazi-soluk);
+  margin: 0 0 26px;
+}
+
+/* Ortak Kapsul Buton */
+.sepet_kapsul_btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--renk-ana-koyu);
+  color: var(--renk-beyaz) !important;
+  font-family: var(--font-metin);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.sepet_kapsul_btn:hover{
+  background: var(--renk-yazi);
+  color: var(--renk-beyaz) !important;
+}
+
+/* Dolu Sepet - Sol Liste */
+.sepet_satir_listesi{
+  padding-right: 16px;
+}
+.sepet_satir{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #E3D5C3;
+}
+.sepet_urun_gorsel{
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--renk-acik);
+  flex-shrink: 0;
+}
+.sepet_urun_gorsel img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sepet_urun_bilgi{
+  flex: 1;
+  min-width: 0;
+}
+.sepet_urun_ad{
+  font-family: var(--font-metin);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--renk-ana-koyu);
+  margin: 0 0 4px;
+}
+.sepet_urun_birim{
+  font-size: 13px;
+  color: var(--renk-yazi-soluk);
+}
+
+/* Kapsul Adet Secici (- 1 +) */
+.adet_kapsul{
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 108px;
+  height: 38px;
+  padding: 0 8px;
+  background: var(--renk-beyaz);
+  border: 1px solid #E3D5C3;
+  border-radius: 999px;
+}
+.adet_btn{
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--renk-yazi);
+  line-height: 1;
+}
+.adet_btn:hover{
+  color: var(--renk-ana-koyu);
+}
+.adet_deger{
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--renk-yazi);
+}
+
+.sepet_satir_tutar{
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--renk-ana-koyu);
+  min-width: 82px;
+  text-align: right;
+}
+.sepet_sil_btn{
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--renk-yazi-soluk);
+  font-size: 15px;
+  transition: color .2s ease;
+}
+.sepet_sil_btn:hover{
+  color: var(--renk-ana-koyu);
+}
+
+/* Dolu Sepet - Sag Siparis Ozeti Kutusu */
+.siparis_ozet_kutu{
+  background: transparent;
+  border: 1px solid #E3D5C3;
+  border-radius: 16px;
+  padding: 28px 26px;
+}
+.siparis_ozet_kutu h3{
+  font-family: var(--font-baslik);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--renk-yazi);
+  margin: 0 0 22px;
+}
+.ozet_satir{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--renk-yazi-soluk);
+  margin-bottom: 14px;
+}
+.ozet_ayrac{
+  border: 0;
+  border-top: 1px solid #E3D5C3;
+  margin: 18px 0;
+}
+.ozet_toplam_satir{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  color: var(--renk-yazi);
+  margin-bottom: 24px;
+}
+.ozet_toplam_satir strong{
+  font-weight: 600;
+}
+.ozet_kargo_not{
+  font-size: 12px;
+  color: var(--renk-yazi-soluk);
+  margin: 16px 0 0;
+}
+.ozet_bildirim{
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--renk-ana-koyu);
+  margin: 10px 0 0;
+}
+
+@media (max-width: 991.98px){
+  .sepet_sayfa{ padding-top: 80px; }
+  .sepet_satir_listesi{ padding-right: 0; }
+}
+@media (max-width: 575.98px){
+  .sepet_banner h1{ font-size: 32px; }
+  .sepet_satir{ flex-wrap: wrap; gap: 12px; }
+  .sepet_satir_tutar{ margin-left: auto; text-align: left; }
+}

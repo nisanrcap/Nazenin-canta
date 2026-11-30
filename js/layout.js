@@ -382,3 +382,149 @@
 		});
 	}
 })();
+/* ==========================================================
+   js/sepet.js - Nazenin Canta Sepet Yonetimi (Bos Baslangic)
+   ========================================================== */
+(function () {
+	'use strict';
+
+	var STORAGE_KEY = 'nazenin_sepet_v1';
+	var FREE_SHIPPING_LIMIT = 750;
+	var SHIPPING_COST = 59;
+
+	function loadCart() {
+		try {
+			var saved = localStorage.getItem(STORAGE_KEY);
+			if (saved) {
+				var parsed = JSON.parse(saved);
+				if (Array.isArray(parsed)) return parsed;
+			}
+		} catch (e) {}
+		return [];
+	}
+
+	function saveCart(items) {
+		try {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+		} catch (e) {}
+	}
+
+	function formatTL(amount) {
+		return amount.toLocaleString('tr-TR') + ' ₺';
+	}
+
+	var cartItems = loadCart();
+
+	var emptyBox = document.getElementById('emptyCartBox');
+	var filledBox = document.getElementById('filledCartBox');
+	var listEl = document.getElementById('cartItemsList');
+	var subTotalEl = document.getElementById('subTotalText');
+	var shippingEl = document.getElementById('shippingText');
+	var grandTotalEl = document.getElementById('grandTotalText');
+
+	function renderCart() {
+		if (!emptyBox || !filledBox) return;
+
+		if (cartItems.length === 0) {
+			emptyBox.style.display = 'block';
+			filledBox.style.display = 'none';
+			return;
+		}
+
+		emptyBox.style.display = 'none';
+		filledBox.style.display = 'flex';
+
+		var subTotal = 0;
+		var html = '';
+
+		cartItems.forEach(function (item, index) {
+			var lineTotal = item.price * item.qty;
+			subTotal += lineTotal;
+
+			html +=
+				'<div class="sepet_satir" data-index="' + index + '">' +
+					'<div class="sepet_urun_gorsel">' +
+						'<img src="' + item.image + '" alt="' + item.name + '" onerror="this.src=\'images/shopping-bag.svg\'">' +
+					'</div>' +
+					'<div class="sepet_urun_bilgi">' +
+						'<h4 class="sepet_urun_ad">' + item.name + '</h4>' +
+						'<span class="sepet_urun_birim">' + formatTL(item.price) + ' / adet</span>' +
+					'</div>' +
+					'<div class="adet_kapsul">' +
+						'<button type="button" class="adet_btn" data-action="dec" data-index="' + index + '" aria-label="Adet azalt">−</button>' +
+						'<span class="adet_deger">' + item.qty + '</span>' +
+						'<button type="button" class="adet_btn" data-action="inc" data-index="' + index + '" aria-label="Adet artır">+</button>' +
+					'</div>' +
+					'<span class="sepet_satir_tutar">' + formatTL(lineTotal) + '</span>' +
+					'<button type="button" class="sepet_sil_btn" data-action="remove" data-index="' + index + '" aria-label="Ürünü sil">' +
+						'<i class="fa fa-trash-o" aria-hidden="true"></i>' +
+					'</button>' +
+				'</div>';
+		});
+
+		listEl.innerHTML = html;
+
+		var shipping = subTotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_COST;
+		var grandTotal = subTotal + shipping;
+
+		subTotalEl.textContent = formatTL(subTotal);
+		shippingEl.textContent = shipping === 0 ? 'Ücretsiz' : formatTL(shipping);
+		grandTotalEl.textContent = formatTL(grandTotal);
+	}
+
+	// Adet artirma, azaltma ve silme
+	if (listEl) {
+		listEl.addEventListener('click', function (e) {
+			var btn = e.target.closest('button');
+			if (!btn) return;
+
+			var action = btn.getAttribute('data-action');
+			var idx = parseInt(btn.getAttribute('data-index'), 10);
+			if (isNaN(idx) || !cartItems[idx]) return;
+
+			if (action === 'inc') {
+				cartItems[idx].qty += 1;
+			} else if (action === 'dec') {
+				if (cartItems[idx].qty > 1) {
+					cartItems[idx].qty -= 1;
+				} else {
+					cartItems.splice(idx, 1);
+				}
+			} else if (action === 'remove') {
+				cartItems.splice(idx, 1);
+			}
+
+			saveCart(cartItems);
+			renderCart();
+		});
+	}
+
+	// Siparisi Tamamla butonu
+	var checkoutBtn = document.getElementById('checkoutBtn');
+	var checkoutFeedback = document.getElementById('checkoutFeedback');
+	if (checkoutBtn && checkoutFeedback) {
+		checkoutBtn.addEventListener('click', function () {
+			checkoutFeedback.textContent = 'Siparişiniz başarıyla alındı! Teşekkür ederiz.';
+		});
+	}
+
+	// Diger sayfalardan urun eklemek icin yardimci fonksiyon
+	window.nazeninSepeteEkle = function (urun) {
+		var mevcut = cartItems.find(function (x) { return x.id === urun.id; });
+		if (mevcut) {
+			mevcut.qty += (urun.qty || 1);
+		} else {
+			cartItems.push({
+				id: urun.id,
+				name: urun.name,
+				price: urun.price,
+				qty: urun.qty || 1,
+				image: urun.image || 'images/product_1.jpg'
+			});
+		}
+		saveCart(cartItems);
+		renderCart();
+	};
+
+	renderCart();
+})();
