@@ -162,187 +162,184 @@
 })();
 
 (function () {
-			// 1. Ekrana Gelince Artan Sayaçlar
-			const strip = document.getElementById('nazeninStatsStrip');
-			if (strip) {
-				const counters = strip.querySelectorAll('.stat-num');
-				let started = false;
+	// 1. Ekrana Gelince Artan Sayaçlar
+	const strip = document.getElementById('nazeninStatsStrip');
+	if (strip) {
+		const counters = strip.querySelectorAll('.stat-num');
+		let started = false;
 
-				function animateCounters() {
-					if (started) return;
-					started = true;
-					const duration = 1800;
+		function animateCounters() {
+			if (started) return;
+			started = true;
+			const duration = 1800;
 
-					counters.forEach(function (counter) {
-						const target = parseInt(counter.getAttribute('data-target'), 10);
-						const suffix = counter.getAttribute('data-suffix') || '';
-						const startTime = performance.now();
+			counters.forEach(function (counter) {
+				const target = parseInt(counter.getAttribute('data-target'), 10);
+				const suffix = counter.getAttribute('data-suffix') || '';
+				const startTime = performance.now();
 
-						function update(currentTime) {
-							const elapsed = currentTime - startTime;
-							const progress = Math.min(elapsed / duration, 1);
-							const eased = 1 - Math.pow(1 - progress, 4);
-							const currentVal = Math.round(eased * target);
+				function update(currentTime) {
+					const elapsed = currentTime - startTime;
+					const progress = Math.min(elapsed / duration, 1);
+					const eased = 1 - Math.pow(1 - progress, 4);
+					const currentVal = Math.round(eased * target);
 
-							counter.textContent = currentVal + suffix;
+					counter.textContent = currentVal + suffix;
 
-							if (progress < 1) {
-								requestAnimationFrame(update);
-							} else {
-								counter.textContent = target + suffix;
+					if (progress < 1) {
+						requestAnimationFrame(update);
+					} else {
+						counter.textContent = target + suffix;
+					}
+				}
+
+				requestAnimationFrame(update);
+			});
+		}
+
+		if ('IntersectionObserver' in window) {
+			const observer = new IntersectionObserver(function (entries, obs) {
+				entries.forEach(function (entry) {
+					if (entry.isIntersecting) {
+						animateCounters();
+						obs.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.25 });
+
+			observer.observe(strip);
+		} else {
+			animateCounters();
+		}
+	}
+
+	// 2. Chart.js Grafikleri
+	function drawNazeninCharts() {
+		if (typeof Chart === 'undefined') return;
+
+		Chart.defaults.font.family = "'Poppins', sans-serif";
+		Chart.defaults.color = '#7a6d66';
+
+		const palette = {
+			primary: '#9c6b4e',
+			primarySoft: 'rgba(156, 107, 78, 0.16)',
+			dark: '#2c221e',
+			sand: '#d4b48c',
+			cream: '#e6d3b8',
+			grid: 'rgba(44, 34, 30, 0.07)'
+		};
+
+		const elYears = document.getElementById('chYears');
+		if (elYears) {
+			new Chart(elYears, {
+				type: 'line',
+				data: {
+					labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
+					datasets: [{
+						label: 'Satılan Çanta (Adet)',
+						data: [45, 68, 95, 130, 175, 210, 245, 260, 295, 330, 385, 410],
+						borderColor: palette.primary,
+						backgroundColor: palette.primarySoft,
+						borderWidth: 2.5,
+						pointBackgroundColor: palette.dark,
+						pointRadius: 4,
+						pointHoverRadius: 6,
+						fill: true,
+						tension: 0.35
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					plugins: {
+						legend: { display: false },
+						tooltip: {
+							callbacks: {
+								label: function (context) {
+									return ' ' + context.parsed.y + ' adet çanta';
+								}
 							}
 						}
-
-						requestAnimationFrame(update);
-					});
-				}
-
-				if ('IntersectionObserver' in window) {
-					const observer = new IntersectionObserver(function (entries, obs) {
-						entries.forEach(function (entry) {
-							if (entry.isIntersecting) {
-								animateCounters();
-								obs.unobserve(entry.target);
-							}
-						});
-					}, { threshold: 0.25 });
-
-					observer.observe(strip);
-				} else {
-					animateCounters();
-				}
-			}
-
-			// 2. Chart.js Grafikleri
-			function drawNazeninCharts() {
-				if (typeof Chart === 'undefined') return;
-
-				Chart.defaults.font.family = "'Poppins', sans-serif";
-				Chart.defaults.color = '#7a6d66';
-
-				const palette = {
-					primary: '#9c6b4e',
-					primarySoft: 'rgba(156, 107, 78, 0.16)',
-					dark: '#2c221e',
-					sand: '#d4b48c',
-					cream: '#e6d3b8',
-					grid: 'rgba(44, 34, 30, 0.07)'
-				};
-
-				const elYears = document.getElementById('chYears');
-if (elYears) {
-	new Chart(elYears, {
-		type: 'line',
-		data: {
-			labels: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'],
-			datasets: [{
-				label: 'Satılan Çanta (Adet)',
-				data: [45, 68, 95, 130, 175, 210, 245, 260, 295, 330, 385, 410],
-				borderColor: palette.primary,
-				backgroundColor: palette.primarySoft,
-				borderWidth: 2.5,
-				pointBackgroundColor: palette.dark,
-				pointRadius: 4,
-				pointHoverRadius: 6,
-				fill: true,
-				tension: 0.35
-			}]
-		},
-		options: {
-			responsive: true,
-			maintainAspectRatio: false,
-			plugins: {
-				legend: { display: false },
-				tooltip: {
-					callbacks: {
-						label: function (context) {
-							return ' ' + context.parsed.y + ' adet çanta';
+					},
+					scales: {
+						x: { grid: { display: false } },
+						y: {
+							beginAtZero: true,
+							grid: { color: palette.grid }
 						}
 					}
 				}
-			},
-			scales: {
-				x: { grid: { display: false } },
-				y: {
-					beginAtZero: true,
-					grid: { color: palette.grid }
-				}
-			}
+			});
 		}
-	});
-}
 
-				const elCats = document.getElementById('chCats');
-				if (elCats) {
-					new Chart(elCats, {
-						type: 'doughnut',
-						data: {
-							labels: ['Omuz Çantaları', 'El Çantaları', 'Sırt Çantaları', 'Clutch & Cüzdan'],
-							datasets: [{
-								data: [38, 27, 21, 14],
-								backgroundColor: [palette.dark, palette.primary, palette.sand, palette.cream],
-								borderColor: '#ffffff',
-								borderWidth: 3
-							}]
-						},
-						options: {
-							responsive: true,
-							maintainAspectRatio: false,
-							cutout: '64%',
-							plugins: {
-								legend: {
-									position: 'bottom',
-									labels: { padding: 16, usePointStyle: true, pointStyle: 'circle' }
-								}
-							}
+		const elCats = document.getElementById('chCats');
+		if (elCats) {
+			new Chart(elCats, {
+				type: 'doughnut',
+				data: {
+					labels: ['Omuz Çantaları', 'El Çantaları', 'Sırt Çantaları', 'Clutch & Cüzdan'],
+					datasets: [{
+						data: [38, 27, 21, 14],
+						backgroundColor: [palette.dark, palette.primary, palette.sand, palette.cream],
+						borderColor: '#ffffff',
+						borderWidth: 3
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					cutout: '64%',
+					plugins: {
+						legend: {
+							position: 'bottom',
+							labels: { padding: 16, usePointStyle: true, pointStyle: 'circle' }
 						}
-					});
+					}
 				}
+			});
+		}
 
-				const elSat = document.getElementById('chSat');
-				if (elSat) {
-					new Chart(elSat, {
-						type: 'radar',
-						data: {
-							labels: ['Müşteri Hizmeti', 'Deri & Malzeme', 'El İşçiliği', 'Paketleme', 'Teslimat Hızı'],
-							datasets: [{
-								label: 'Ortalama Puan',
-								data: [4.9, 4.8, 4.85, 4.7, 4.6],
-								borderColor: palette.primary,
-								backgroundColor: palette.primarySoft,
-								borderWidth: 2,
-								pointBackgroundColor: palette.dark,
-								pointRadius: 4
-							}]
-						},
-						options: {
-							responsive: true,
-							maintainAspectRatio: false,
-							plugins: { legend: { display: false } },
-							scales: {
-								r: {
-									min: 3.5,
-									max: 5.0,
-									ticks: { stepSize: 0.5, backdropColor: 'transparent' },
-									grid: { color: palette.grid },
-									angleLines: { color: palette.grid },
-									pointLabels: { font: { size: 12, weight: '500' }, color: palette.dark }
-								}
-							}
+		const elSat = document.getElementById('chSat');
+		if (elSat) {
+			new Chart(elSat, {
+				type: 'radar',
+				data: {
+					labels: ['Müşteri Hizmeti', 'Deri & Malzeme', 'El İşçiliği', 'Paketleme', 'Teslimat Hızı'],
+					datasets: [{
+						label: 'Ortalama Puan',
+						data: [4.9, 4.8, 4.85, 4.7, 4.6],
+						borderColor: palette.primary,
+						backgroundColor: palette.primarySoft,
+						borderWidth: 2,
+						pointBackgroundColor: palette.dark,
+						pointRadius: 4
+					}]
+				},
+				options: {
+					responsive: true,
+					maintainAspectRatio: false,
+					plugins: { legend: { display: false } },
+					scales: {
+						r: {
+							min: 3.5,
+							max: 5.0,
+							ticks: { stepSize: 0.5, backdropColor: 'transparent' },
+							grid: { color: palette.grid },
+							angleLines: { color: palette.grid },
+							pointLabels: { font: { size: 12, weight: '500' }, color: palette.dark }
 						}
-					});
+					}
 				}
-			}
+			});
+		}
+	}
 
-			if (typeof Chart === 'undefined') {
-				const cdnScript = document.createElement('script');
-				cdnScript.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js';
-				cdnScript.onload = drawNazeninCharts;
-				document.body.appendChild(cdnScript);
-			} else {
-				drawNazeninCharts();
-			}
-		})();
-
-
-	
+	if (typeof Chart === 'undefined') {
+		const cdnScript = document.createElement('script');
+		cdnScript.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js';
+		cdnScript.onload = drawNazeninCharts;
+		document.body.appendChild(cdnScript);
+	} else {
+		drawNazeninCharts();
+	}
+})();

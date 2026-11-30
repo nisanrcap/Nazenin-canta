@@ -9,14 +9,14 @@
 /* ---------- 1. TEK YERDE TANIM (degiskenler) ---------- */
 :root{
   /* Colorhunt paleti: f1e5d1 - dbb5b5 - c39898 - 987070 */
-  --renk-zemin:   #F1E5D1;   /* palet 1: sayfa zemini */
-  --renk-acik:    #DBB5B5;   /* palet 2: acik vurgu, kart/alan zemini */
-  --renk-vurgu:   #C39898;   /* palet 3: ikon, cizgi, susleme */
-  --renk-ana:     #987070;   /* palet 4: ana marka rengi */
-  --renk-ana-koyu:#7A5555;   /* palet 4'un koyusu: dugme ve link (beyaz yaziyla kontrast 6:1) */
-  --renk-yazi:    #3B2727;   /* ana metin (zeminde kontrast 11:1) */
+  --renk-zemin:     #F1E5D1; /* palet 1: sayfa zemini */
+  --renk-acik:      #DBB5B5; /* palet 2: acik vurgu, kart/alan zemini */
+  --renk-vurgu:     #C39898; /* palet 3: ikon, cizgi, susleme */
+  --renk-ana:       #987070; /* palet 4: ana marka rengi */
+  --renk-ana-koyu:  #7A5555; /* palet 4'un koyusu: dugme ve link (beyaz yaziyla kontrast 6:1) */
+  --renk-yazi:      #3B2727; /* ana metin (zeminde kontrast 11:1) */
   --renk-yazi-soluk:#6B5252; /* ikincil metin (kontrast 5.7:1) */
-  --renk-beyaz:   #FFFFFF;
+  --renk-beyaz:     #FFFFFF;
 
   --font-baslik: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-metin:  'Poppins', 'Segoe UI', Arial, sans-serif;
@@ -123,11 +123,11 @@ a:focus-visible, button:focus-visible, input:focus-visible{
 .footer a:focus-visible{ outline-color: var(--renk-acik); }
 .footer_col{ margin-bottom: 36px; }
 
-.footer .footer_logo a{ font-size: 44px; color: #FFFFFF; }
+.footer .footer_logo a{ font-size: 44px; color: var(--renk-beyaz); }
 .footer_about{ margin: 14px 0 22px; max-width: 420px; line-height: 1.9; font-size: 14px; }
 .footer_title{
   font-family: var(--font-baslik); font-size: 20px; font-weight: 600;
-  color: #FFFFFF; margin-bottom: 18px;
+  color: var(--renk-beyaz); margin-bottom: 18px;
 }
 
 /* Wish'in yatay (inline) listesini dikey yap */
@@ -152,24 +152,20 @@ a:focus-visible, button:focus-visible, input:focus-visible{
 }
 .footer .footer_social ul li a i{ font-size: 18px; color: var(--renk-zemin); }
 .footer .footer_social ul li a:hover{ background: var(--renk-ana-koyu); border-color: var(--renk-ana-koyu); }
-.footer .footer_social ul li a:hover i{ color: #FFFFFF; }
+.footer .footer_social ul li a:hover i{ color: var(--renk-beyaz); }
 
 .footer_bottom{
   border-top: 1px solid rgba(241,229,209,.2);
   padding: 24px 0 18px; text-align: center;
 }
 .footer_designer{ font-size: 13px; margin-bottom: 6px; line-height: 1.8; }
-.footer_designer strong{ color: #FFFFFF; }
+.footer_designer strong{ color: var(--renk-beyaz); }
 .footer .copyright{
   margin-top: 0; padding-bottom: 0; font-family: var(--font-metin);
   font-size: 12px; line-height: 1.8; color: var(--renk-zemin);
 }
 .footer .copyright a{ text-decoration: underline; }
 
-/* Hareket azaltmayi secen kullanicilar icin animasyonlari kapat */
-@media (prefers-reduced-motion: reduce){
-  *, *::before, *::after{ transition: none !important; animation: none !important; }
-}
 .main_nav > ul > li > a.active,
 .menu_nav > ul > li > a.active{ color: var(--renk-ana-koyu); }
 
@@ -178,37 +174,40 @@ a:focus-visible, button:focus-visible, input:focus-visible{
 .product,
 .reviews,
 .review_form_container,
-.newsletter {
+.newsletter{
   background: var(--renk-zemin) !important;
 }
 
 /* Yorum formu ile bulten (newsletter) arasindaki asiri boslugu daralt */
 .reviews,
-.review_form_container {
+.review_form_container{
   padding-bottom: 30px !important;
   margin-bottom: 0 !important;
 }
 
-.newsletter {
+.newsletter{
   padding-top: 30px !important;
   margin-top: 0 !important;
 }
 
 /* ---------- 7. URUN FIYAT RENGI ---------- */
-.product_price {
+.product_price{
   color: var(--renk-yazi) !important;
 }
+
 /* ---------- 8. DUYURULAR SAYFASI ---------- */
 /* Sabit header (fixed) altindan baslamasi icin ust ic bosluk */
-.duyurular {padding-top: 150px !important;padding-bottom: 60px;}
+.duyurular{ padding-top: 150px !important; padding-bottom: 60px; }
 
-@media (max-width: 991px) {.duyurular {padding-top: 110px !important;}}
+@media (max-width: 991px){
+  .duyurular{ padding-top: 110px !important; }
+}
 
-.duyurular .row > [class*="col-"]{ margin-bottom: 30px;}   /* kartlar arasi bosluk */
+.duyurular .row > [class*="col-"]{ margin-bottom: 30px; }
 .duyuru_kart{
   display: flex; flex-direction: column; width: 100%; height: 100%;
-  padding: 0; margin: 0 ; text-align: left; cursor: pointer;
-  background: #FFFFFF; border: 1px solid var(--renk-acik); border-radius: 12px; overflow: hidden;
+  padding: 0; margin: 0; text-align: left; cursor: pointer;
+  background: var(--renk-beyaz); border: 1px solid var(--renk-acik); border-radius: 12px; overflow: hidden;
   font-family: var(--font-metin); color: var(--renk-yazi);
   transition: transform .25s ease, box-shadow .25s ease;
 }
@@ -230,13 +229,13 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   background: var(--renk-acik); color: var(--renk-yazi); font-size: 13px;
 }
 .duyuru_ek::before{ content: "\f0c6"; font-family: FontAwesome; margin-right: 8px; }
-.duyuru_ek:hover{ background: var(--renk-ana-koyu); color: #FFFFFF; }
+.duyuru_ek:hover{ background: var(--renk-ana-koyu); color: var(--renk-beyaz); }
 .button_kapat{
   padding: 10px 26px; border: 0; border-radius: 3px; cursor: pointer;
-  background: var(--renk-ana-koyu); color: #FFFFFF; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--renk-ana-koyu); color: var(--renk-beyaz); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
 }
-/* ---------- 10. ÜRÜNLER SAYFASI: ürün kartları ---------- */
-.urunler_liste .section_title_container {margin-top: 50px;margin-bottom: 40px;}
+
+/* ---------- 9. DAHA FAZLA DUYURU KARTI ---------- */
 .duyuru_daha_fazla{
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   height: 100%; min-height: 220px; text-align: center; gap: 10px;
@@ -244,17 +243,18 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   font-family: var(--font-baslik); font-size: 22px; color: var(--renk-ana-koyu);
   transition: all .25s ease;
 }
-.duyuru_daha_fazla:hover{ background: var(--renk-ana-koyu); border-color: var(--renk-ana-koyu); color: #FFFFFF; }
+.duyuru_daha_fazla:hover{ background: var(--renk-ana-koyu); border-color: var(--renk-ana-koyu); color: var(--renk-beyaz); }
 .duyuru_daha_ok{ font-size: 30px; line-height: 1; transition: transform .25s ease; }
 .duyuru_daha_fazla:hover .duyuru_daha_ok{ transform: translateX(6px); }
-/* ---------- 10. ÜRÜNLER SAYFASI: ürün kartları ---------- */
+
+/* ---------- 10. URUNLER SAYFASI: urun kartlari ---------- */
 .urunler_liste{ padding: 80px 0 100px; background: transparent; }
 .urunler_liste .row > [class*="col-"]{ margin-bottom: 30px; }
-.urunler_liste .section_title_container{ margin-bottom: 40px; }
+.urunler_liste .section_title_container{ margin-top: 50px; margin-bottom: 40px; }
 
 .urun_kart{
   display: flex; flex-direction: column; height: 100%;
-  background: #FFFFFF; border: 1px solid var(--renk-acik); border-radius: 12px;
+  background: var(--renk-beyaz); border: 1px solid var(--renk-acik); border-radius: 12px;
   overflow: hidden; color: var(--renk-yazi);
   transition: transform .25s ease, box-shadow .25s ease;
 }
@@ -294,7 +294,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{
 .icerik_rakam{ font-family: var(--font-baslik); font-size: 48px; color: var(--renk-ana-koyu); line-height: 1.1; }
 .icerik_rakam_aciklama{ font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--renk-yazi); margin-top: 6px; }
 .icerik_bolum .row > [class*="col-"]{ margin-bottom: 24px; }
-.icerik_kart, .icerik_deger{ height: 100%; background: #FFFFFF; border: 1px solid var(--renk-acik); border-radius: 12px; padding: 28px; }
+.icerik_kart, .icerik_deger{ height: 100%; background: var(--renk-beyaz); border: 1px solid var(--renk-acik); border-radius: 12px; padding: 28px; }
 .icerik_kart h3, .icerik_deger h3{ font-family: var(--font-baslik); font-size: 22px; color: var(--renk-ana-koyu); margin-bottom: 10px; }
 .icerik_kart p, .icerik_deger p{ margin-bottom: 0; }
 .icerik_kart_buyuk{ padding: 36px; }
@@ -305,158 +305,96 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   .icerik_rakam{ font-size: 38px; }
 }
 
-/* ---------- 12. SAYILARLA NAZENİN ---------- */
-/* =========================================================
-   Nazenin Çanta - Rakamlarla Nazenin Sayfası
-   ========================================================= */
-
-:root {
-	--nz-bg: #faf6f0;
-	--nz-strip-bg: #dcb8b9;
-	--nz-strip-num: #7c5859;
-	--nz-strip-label: #2f2424;
-	--nz-card: #ffffff;
-	--nz-ink: #2c221e;
-	--nz-muted: #7a6d66;
-	--nz-accent: #9c6b4e;
-	--nz-border: #e8dcc8;
-	--nz-shadow: 0 10px 30px rgba(44, 34, 30, 0.06);
+/* ---------- 12. RAKAMLARLA NAZENIN SAYFASI ---------- */
+body[data-page="stats"]{
+  font-family: var(--font-metin);
+  color: var(--renk-yazi);
+  background-color: var(--renk-zemin);
 }
 
-body[data-page="stats"] {
-	font-family: 'Poppins', sans-serif;
-	color: var(--nz-ink);
-	background-color: var(--nz-bg);
+/* Sabit ust menunun altinda kalmamasi icin ust bosluk */
+body[data-page="stats"] #main{
+  padding-top: 96px;
 }
 
-/* Sabit üst menünün altında kalmaması için üst boşluk */
-body[data-page="stats"] #main {
-	padding-top: 96px;
+/* Sayac Bandi */
+.stats-strip{
+  background-color: var(--renk-acik);
+  padding: 82px 0;
+}
+.stats-strip .stat-item{
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.stats-strip .stat-num{
+  font-family: var(--font-baslik);
+  font-size: 3.1rem; font-weight: 500; line-height: 1.1;
+  color: var(--renk-ana-koyu);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-strip .stat-label{
+  font-family: var(--font-metin);
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--renk-yazi);
 }
 
-/* Sayaç Bandı */
-.stats-strip {
-	background-color: var(--nz-strip-bg);
-	padding: 82px 0;
+/* Grafikler Bolumu */
+body[data-page="stats"] .section.alt{
+  padding: 64px 0 80px;
+  background-color: var(--renk-zemin);
+}
+.chart-card{
+  background: var(--renk-beyaz);
+  border: 1px solid var(--renk-acik);
+  border-radius: 12px;
+  padding: 26px 24px;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(59,39,39,.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.chart-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(59,39,39,.15);
+}
+.chart-card h3{
+  font-family: var(--font-baslik);
+  font-weight: 600; font-size: 1.32rem;
+  color: var(--renk-yazi);
+  margin: 0 0 4px;
+}
+.chart-card .cap{
+  font-size: 0.85rem;
+  color: var(--renk-yazi-soluk);
+  margin: 0 0 20px; padding-bottom: 12px;
+  border-bottom: 1px solid var(--renk-acik);
+}
+.chart-box{
+  position: relative;
+  width: 100%;
+  height: 290px;
+}
+.chart-box.tall{
+  height: 340px;
+}
+.chart-box canvas{
+  width: 100% !important;
+  height: 100% !important;
+}
+body[data-page="stats"] .row > .col-lg-6:last-child{
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.stats-strip .stat-item {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
+@media (max-width: 991.98px){
+  body[data-page="stats"] #main{ padding-top: 80px; }
 }
-
-.stats-strip .stat-num {
-	font-family: 'Playfair Display', serif;
-	font-size: 3.1rem;
-	font-weight: 500;
-	line-height: 1.1;
-	color: var(--nz-strip-num);
-	margin-bottom: 10px;
-	font-variant-numeric: tabular-nums;
-}
-
-.stats-strip .stat-label {
-	font-family: 'Poppins', sans-serif;
-	font-size: 0.78rem;
-	font-weight: 500;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--nz-strip-label);
-}
-
-/* Grafikler Bölümü */
-body[data-page="stats"] .section.alt {
-	padding: 64px 0 80px;
-	background-color: var(--nz-bg);
-}
-
-.chart-card {
-	background: var(--nz-card);
-	border: 1px solid var(--nz-border);
-	border-radius: 16px;
-	padding: 26px 24px;
-	height: 100%;
-	box-shadow: var(--nz-shadow);
-	transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.chart-card:hover {
-	transform: translateY(-3px);
-	box-shadow: 0 14px 36px rgba(44, 34, 30, 0.1);
-}
-
-.chart-card h3 {
-	font-family: 'Playfair Display', serif;
-	font-weight: 600;
-	font-size: 1.32rem;
-	color: var(--nz-ink);
-	margin: 0 0 4px;
-}
-
-.chart-card .cap {
-	font-size: 0.85rem;
-	color: var(--nz-muted);
-	margin: 0 0 20px;
-	padding-bottom: 12px;
-	border-bottom: 1px solid var(--nz-border);
-}
-
-.chart-box {
-	position: relative;
-	width: 100%;
-	height: 290px;
-}
-
-.chart-box.tall {
-	height: 340px;
-}
-
-.chart-box canvas {
-	width: 100% !important;
-	height: 100% !important;
-}
-
-body[data-page="stats"] .row > .col-lg-6:last-child {
-	margin-left: auto;
-	margin-right: auto;
-}
-
-/* Mobil Uyumluluk */
-@media (max-width: 991.98px) {
-	body[data-page="stats"] #main {
-		padding-top: 80px;
-	}
-}
-
-@media (max-width: 767.98px) {
-	.stats-strip {
-		padding: 54px 0;
-	}
-
-	.stats-strip .stat-num {
-		font-size: 2.35rem;
-	}
-
-	.stats-strip .stat-label {
-		font-size: 0.72rem;
-	}
-
-	body[data-page="stats"] .section.alt {
-		padding: 44px 0 60px;
-	}
-
-	.chart-card {
-		padding: 20px 18px;
-		border-radius: 12px;
-	}
-
-	.chart-box {
-		height: 240px;
-	}
-
-	.chart-box.tall {
-		height: 280px;
-	}
+@media (max-width: 767.98px){
+  .stats-strip{ padding: 54px 0; }
+  .stats-strip .stat-num{ font-size: 2.35rem; }
+  .stats-strip .stat-label{ font-size: 0.72rem; }
+  body[data-page="stats"] .section.alt{ padding: 44px 0 60px; }
+  .chart-card{ padding: 20px 18px; border-radius: 12px; }
+  .chart-box{ height: 240px; }
+  .chart-box.tall{ height: 280px; }
 }
