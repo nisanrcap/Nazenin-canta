@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<title>Ürünlerimiz · Nazenin Çanta</title>
+<title>Ürünlerimiz | Nazenin Çanta</title>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="description" content="Nazenin Çanta: omuz, el ve sırt çantaları ile cüzdan modellerimiz.">
@@ -23,72 +23,32 @@
 
 	<div id="site-header"></div>
 
-	<!-- Ürün listesi -->
+	<!-- Banner -->
+	<div class="home">
+		<div class="home_background parallax-window" data-parallax="scroll" data-image-src="images/product.jpg" data-speed="0.8"></div>
+		<div class="container">
+			<div class="row">
+			</div>
+		</div>
+	</div>
+
+	<!-- Ürün listesi: kartlar js/urunler-sayfa.js ile veriden çizilir -->
 	<div class="urunler_liste">
 		<div class="container">
 			<div class="row">
 				<div class="col">
 					<div class="section_title_container text-center">
 						<div class="section_subtitle">tüm modeller</div>
-						<div class="section_title">ürünlerimiz</div>
+						<div class="section_title" id="urunBaslik">ürünlerimiz</div>
 					</div>
 				</div>
 			</div>
 			<div class="row">
-
-				<!-- Ürün -->
-				<div class="col-sm-6 col-lg-3">
-					<a class="urun_kart" href="urun_omuz.html">
-						<span class="urun_kart_resim"><img src="images/product_1.jpg" alt="Aylin Omuz Çantası"></span>
-						<span class="urun_kart_icerik">
-							<span class="urun_kart_tur">Omuz çantası</span>
-							<span class="urun_kart_ad">Aylin Omuz Çantası</span>
-							<span class="rating rating_5 urun_kart_yildiz"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
-							<span class="urun_kart_fiyat">1.450 ₺</span>
-						</span>
-					</a>
+				<div class="col">
+					<div class="urun_filtre" id="urunFiltre"></div>
 				</div>
-
-				<!-- Ürün -->
-				<div class="col-sm-6 col-lg-3">
-					<a class="urun_kart" href="urun_el.html">
-						<span class="urun_kart_resim"><img src="images/product_2.jpg" alt="Mira El Çantası"></span>
-						<span class="urun_kart_icerik">
-							<span class="urun_kart_tur">El çantası</span>
-							<span class="urun_kart_ad">Mira El Çantası</span>
-							<span class="rating rating_5 urun_kart_yildiz"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
-							<span class="urun_kart_fiyat">1.890 ₺</span>
-						</span>
-					</a>
-				</div>
-
-				<!-- Ürün -->
-				<div class="col-sm-6 col-lg-3">
-					<a class="urun_kart" href="urun_sirt.html">
-						<span class="urun_kart_resim"><img src="images/product_3.jpg" alt="Deniz Sırt Çantası"></span>
-						<span class="urun_kart_icerik">
-							<span class="urun_kart_tur">Sırt çantası</span>
-							<span class="urun_kart_ad">Deniz Sırt Çantası</span>
-							<span class="rating rating_4 urun_kart_yildiz"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
-							<span class="urun_kart_fiyat">1.290 ₺</span>
-						</span>
-					</a>
-				</div>
-
-				<!-- Ürün -->
-				<div class="col-sm-6 col-lg-3">
-					<a class="urun_kart" href="urun_cuzdan.html">
-						<span class="urun_kart_resim"><img src="images/product_4.jpg" alt="Ceren Cüzdan"></span>
-						<span class="urun_kart_icerik">
-							<span class="urun_kart_tur">Cüzdan</span>
-							<span class="urun_kart_ad">Ceren Cüzdan</span>
-							<span class="rating rating_5 urun_kart_yildiz"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
-							<span class="urun_kart_fiyat">540 ₺</span>
-						</span>
-					</a>
-				</div>
-
 			</div>
+			<div class="row" id="urunListe"></div>
 		</div>
 	</div>
 
@@ -101,6 +61,8 @@
 <script src="plugins/easing/easing.js"></script>
 <script src="plugins/parallax-js-master/parallax.min.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/urunler.js"></script>
+<script src="js/urunler-sayfa.js"></script>
 <script src="js/categories_custom.js"></script>
 </body>
 </html>

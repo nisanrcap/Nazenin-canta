@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<title>Ürün | Nazenin Çanta</title>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Nazenin Çanta: omuz, el ve sırt çantaları ile cüzdan modellerimiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="styles/bootstrap4/bootstrap.min.css">
+<link href="plugins/font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="styles/product.css">
+<link rel="stylesheet" type="text/css" href="styles/product_responsive.css">
+<!-- EN SONDA: kendi dosyamız -->
+<link rel="stylesheet" type="text/css" href="styles/nazenin.css">
+</head>
+
+<body>
+
+<div class="super_container">
+
+	<div id="site-header"></div>
+
+	<!-- Ürün: içerik js/urun-sayfa.js ile ?id= değerine göre doldurulur -->
+	<div class="product">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<ul class="urun_yol" id="urunYol"></ul>
+				</div>
+			</div>
+			<div class="row product_row" id="urunDetay"></div>
+
+			<!-- Yorumlar -->
+			<div class="row">
+				<div class="col">
+					<div class="reviews">
+						<h2 class="reviews_title">Müşteri yorumları</h2>
+						<div class="reviews_container">
+							<ul id="yorumListe"></ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Aynı kategorideki diğer ürünler -->
+			<div id="benzerBolum">
+				<div class="row">
+					<div class="col">
+						<h2 class="reviews_title">Bu kategorideki diğer ürünler</h2>
+					</div>
+				</div>
+				<div class="row urun_benzer" id="benzerListe"></div>
+			</div>
+		</div>
+	</div>
+
+	<div id="site-footer"></div>
+
+</div>
+
+<script src="js/jquery-3.2.1.min.js"></script>
+<script src="styles/bootstrap4/popper.js"></script>
+<script src="styles/bootstrap4/bootstrap.min.js"></script>
+<script src="plugins/easing/easing.js"></script>
+<script src="plugins/parallax-js-master/parallax.min.js"></script>
+<!-- SIRA ÖNEMLİ: layout.js ve veri/çizim dosyaları product_custom.js'ten ÖNCE -->
+<script src="js/layout.js"></script>
+<script src="js/urunler.js"></script>
+<script src="js/urun-sayfa.js"></script>
+<script src="js/product_custom.js"></script>
+</body>
+</html>

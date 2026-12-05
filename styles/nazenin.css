@@ -846,3 +846,46 @@ body[data-page="stats"] .row > .col-lg-6:last-child{
   .sepet_satir{ flex-wrap: wrap; gap: 12px; }
   .sepet_satir_tutar{ margin-left: auto; text-align: left; }
 }
+/* ---------- 12. URUN FILTRESI, URUN DETAY (urun.html), YOL ---------- */
+.urun_filtre{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:40px; }
+.filtre_dugme{
+  padding:8px 20px; border:1.5px solid var(--renk-vurgu); border-radius:999px;
+  font-size:14px; font-weight:500; color:var(--renk-ana-koyu); background:transparent;
+  transition:all .2s ease;
+}
+.filtre_dugme:hover{ background:var(--renk-acik); color:var(--renk-yazi); }
+.filtre_dugme.aktif{ background:var(--renk-ana-koyu); border-color:var(--renk-ana-koyu); color:#FFFFFF; }
+
+.urun_yol{ list-style:none; margin:0 0 24px; padding:0; display:flex; flex-wrap:wrap; gap:6px; font-size:14px; color:var(--renk-yazi-soluk); }
+.urun_yol li + li::before{ content:"/"; margin-right:6px; }
+.urun_yol a{ color:var(--renk-ana-koyu); }
+
+.urun_yildiz{ margin-top:10px; }
+.urun_benzer{ margin-top:10px; }
+.urun_benzer .col-sm-6{ margin-bottom:30px; }
+.review_rating{ margin-top:14px; }
+
+/* yorumlarda profil fotografi yok: sol bosluk kalmasin */
+.review_content{ padding-left: 0; }
+.review_name{ font-weight: 600; color: var(--renk-yazi); }
+.reviews_container ul{ list-style: none; padding-left: 0; }
+.reviews_container .review{ margin-bottom: 28px; }
+.review_text{ margin-top: 14px; }
+#benzerBolum{ margin-top: 60px; }
+/* ---------- 13. ANA SAYFA: yeni gelenler ---------- */
+.arrivals{ background: transparent; }
+#yeniUrunler{ margin-top: 40px; }
+#yeniUrunler > [class*="col-"]{ margin-bottom: 30px; }
+.arrivals .tum_urunler{ margin-top: 10px; margin-bottom: 20px; }
+
+/* ---------- 16. DUZELTMELER ---------- */
+/* Ana sayfa duyurulari: slider'in hemen altinda, 150px'lik ust bosluk gerekmez */
+.duyurular.duyurular_ana{ padding-top: 70px !important; }
+@media (max-width: 991px){ .duyurular.duyurular_ana{ padding-top: 50px !important; } }
+
+/* Alt alta gelen icerik bolumlerinde 150px ust bosluk sadece ilk bolumde kalsin */
+.icerik_bolum + .icerik_bolum{ padding-top: 70px; }
+@media (max-width: 767px){ .icerik_bolum + .icerik_bolum{ padding-top: 50px; } }
+
+/* 4 kategori kutusu (omuz, el, sirt, cuzdan) icin bosluk */
+.promo_container .promo_col{ margin-bottom: 30px; }

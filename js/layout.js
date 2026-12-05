@@ -22,10 +22,10 @@
 					<li class="has-sub">
 						<a href="urunler.html">Ürünlerimiz</a>
 						<ul class="submenu">
-							<li><a href="urun_omuz.html">Omuz Çantası</a></li>
-							<li><a href="urun_el.html">El Çantası</a></li>
-							<li><a href="urun_sirt.html">Sırt Çantası</a></li>
-							<li><a href="urun_cuzdan.html">Cüzdan</a></li>
+							<li><a href="urunler.html?kategori=omuz">Omuz Çantaları</a></li>
+							<li><a href="urunler.html?kategori=el">El Çantaları</a></li>
+							<li><a href="urunler.html?kategori=sirt">Sırt Çantaları</a></li>
+							<li><a href="urunler.html?kategori=cuzdan">Cüzdanlar</a></li>
 						</ul>
 					</li>
 					<li><a href="duyurular.html">Duyurular</a></li>
@@ -67,10 +67,10 @@
 				<li class="menu_mm"><a href="index.html">Ana Sayfa</a></li>
 				<li class="menu_mm"><a href="urunler.html">Ürünlerimiz</a>
 					<ul class="menu_mm">
-						<li class="menu_mm"><a href="urun_omuz.html">Omuz Çantası</a></li>
-						<li class="menu_mm"><a href="urun_el.html">El Çantası</a></li>
-						<li class="menu_mm"><a href="urun_sirt.html">Sırt Çantası</a></li>
-						<li class="menu_mm"><a href="urun_cuzdan.html">Cüzdan</a></li>
+						<li class="menu_mm"><a href="urunler.html?kategori=omuz">Omuz Çantaları</a></li>
+						<li class="menu_mm"><a href="urunler.html?kategori=el">El Çantaları</a></li>
+						<li class="menu_mm"><a href="urunler.html?kategori=sirt">Sırt Çantaları</a></li>
+						<li class="menu_mm"><a href="urunler.html?kategori=cuzdan">Cüzdanlar</a></li>
 					</ul>
 				</li>
 				<li class="menu_mm"><a href="duyurular.html">Duyurular</a></li>
@@ -125,7 +125,7 @@
 					<h3 class="footer_title">İletişim</h3>
 					<ul class="footer_contact">
 						<li><i class="fa fa-map-marker" aria-hidden="true"></i><span>Gebze / Kocaeli</span></li>
-						<li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:+902620000000">+90 000 000 00 00</a></li>
+						<li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:+902620000000">+90 262 000 00 00</a></li>
 						<li><i class="fa fa-envelope-o" aria-hidden="true"></i><a href="mailto:info@nazenincanta.com">info@nazenincanta.com</a></li>
 						<li><i class="fa fa-clock-o" aria-hidden="true"></i><span>Hafta içi 09.00–18.00</span></li>
 					</ul>
@@ -334,12 +334,12 @@
 		}
 	}
 
-	if (typeof Chart === 'undefined') {
+	if (typeof Chart === 'undefined' && document.getElementById('chYears')) {
 		const cdnScript = document.createElement('script');
 		cdnScript.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js';
 		cdnScript.onload = drawNazeninCharts;
 		document.body.appendChild(cdnScript);
-	} else {
+	} else if (typeof Chart !== 'undefined') {
 		drawNazeninCharts();
 	}
 })();
@@ -369,18 +369,39 @@
 		});
 	});
 
-	// 2. Iletisim Formu Gonderim Bildirimi
+	// 2. Iletisim formu: sunucu olmadigi icin mesaji e-posta uygulamasinda hazir olarak acar (mailto)
+	var TEMSILCI = 'musteri@nazenincanta.com'; // musteri iliskileri temsilcisinin e-postasi: kendi adresinle degistir
 	var form = document.getElementById('nazeninContactForm');
 	var feedback = document.getElementById('contactFeedback');
-	if (form && feedback) {
+
+	// Formdaki tum alanlari (etiket: deger) okuyup mailto adresi uretir; alan adlarindan bagimsiz calisir
+	window.nazeninMailtoUret = function (f) {
+		var satirlar = [], konu = '', eposta = '';
+		f.querySelectorAll('input, textarea, select').forEach(function (a) {
+			if (a.type === 'submit' || a.type === 'button' || a.type === 'hidden') return;
+			if (a.type === 'checkbox' && !a.checked) return;
+			var v = (a.value || '').trim();
+			if (!v) return;
+			var et = '';
+			if (a.id) { var l = f.querySelector('label[for="' + a.id + '"]'); if (l) et = l.textContent.trim(); }
+			if (!et) et = a.getAttribute('placeholder') || a.name || a.id || '';
+			if (a.type === 'email') eposta = v;
+			if (!konu && /konu|baslik|başlık|subject|title/i.test(a.id + ' ' + a.name + ' ' + et)) konu = v;
+			satirlar.push(et + ': ' + v);
+		});
+		return 'mailto:' + TEMSILCI +
+			'?subject=' + encodeURIComponent('[Şikâyet/Öneri] ' + (konu || 'İletişim formu')) +
+			'&body=' + encodeURIComponent(satirlar.join('\n') + (eposta ? '\n\nGönderen e-posta: ' + eposta : ''));
+	};
+
+	if (form) {
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var name = document.getElementById('cName').value.trim();
-			feedback.textContent = 'Teşekkürler ' + name + ', mesajınız başarıyla alındı. En kısa sürede dönüş yapacağız.';
-			form.reset();
+			if (feedback) feedback.textContent = 'E-posta uygulamanız hazır bir mesajla açılıyor. Gönder\'e basınca mesajınız müşteri ilişkileri temsilcimize iletilir.';
+			window.location.href = window.nazeninMailtoUret(form);
 		});
 	}
-})();
+	})();
 /* ==========================================================
    js/sepet.js - Nazenin Canta Sepet Yonetimi (Bos Baslangic)
    ========================================================== */
