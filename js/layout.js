@@ -370,7 +370,7 @@
 	});
 
 	// 2. Iletisim formu: sunucu olmadigi icin mesaji e-posta uygulamasinda hazir olarak acar (mailto)
-	var TEMSILCI = 'musteri@nazenincanta.com'; // musteri iliskileri temsilcisinin e-postasi: kendi adresinle degistir
+	var TEMSILCI = 'capnisanur33@gmail.com'; // musteri iliskileri temsilcisinin e-postasi: kendi adresinle degistir
 	var form = document.getElementById('nazeninContactForm');
 	var feedback = document.getElementById('contactFeedback');
 
