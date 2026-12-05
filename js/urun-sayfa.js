@@ -48,6 +48,18 @@
       '<div class="product_size_container"><div class="button cart_button"><a href="sepet.html">Sepete ekle</a></div></div>' +
     '</div></div>';
 
+  // Büyük görselde gösterilen resim, küçük görseller arasında tekrar görünmesin
+  var kucukler = kap.querySelectorAll('.product_image_thumbnail');
+  function kucukleriGuncelle(secili) {
+    for (var i = 0; i < kucukler.length; i++) {
+      kucukler[i].style.display = (kucukler[i].getAttribute('data-image') === secili) ? 'none' : '';
+    }
+  }
+  kucukleriGuncelle(u.gorseller[0]);
+  Array.prototype.forEach.call(kucukler, function (k) {
+    k.addEventListener('click', function () { kucukleriGuncelle(k.getAttribute('data-image')); });
+  });
+
   // Yorumlar
   var yl = document.getElementById('yorumListe');
   if (yl) {
