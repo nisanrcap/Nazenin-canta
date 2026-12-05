@@ -906,3 +906,4 @@ body[data-page="stats"] .row > .col-lg-6:last-child{
 	object-fit: cover;       /* fotografi kirparak doldurur, bozmaz */
 	object-position: center;
 }
+.product_features_title { margin-top: 30px; }

@@ -14,7 +14,7 @@ var KATEGORILER = {
 var URUNLER_VARSAYILAN = [
   {
     id: 'omuz-klasik', kategori: 'omuz', ad: 'Klasik Omuz Çantası', fiyat: 1450, yildiz: 5, stok: true,
-    gorseller: ['images/omuz1.jpg', 'images/omuz2.jpg', 'images/omuz1.jpg'],
+    gorseller: ['images/omuz1.jpg', 'images/omuz2.jpg', 'images/omuz3.jpg'],
     aciklama: 'Hafif ve esnek dokulu suni deriden üretilen çantamız, ayarlanabilir omuz askısı sayesinde gün boyu rahat taşınır. Manyetik kapaklı ana bölmesi ve iç fermuarlı cebiyle telefon, cüzdan ve günlük eşyalarınız için yeterli alan sunar.',
     ozellikler: ['Ölçü: 28 x 20 x 9 cm', 'Ayarlanabilir omuz askısı', 'Manyetik kapak, iç fermuarlı cep', 'Su itici astar'],
     yorumlar: [
@@ -24,7 +24,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'omuz-mini', kategori: 'omuz', ad: 'Mini Omuz Çantası', fiyat: 990, yildiz: 5, stok: true,
-    gorseller: ['images/omuz2.jpg', 'images/omuz1.jpg', 'images/omuz2.jpg'],
+    gorseller: ['images/omuz2.jpg', 'images/omuz3.jpg', 'images/omuz1.jpg'],
     aciklama: 'Telefon, kartlık ve anahtar için ideal boyutta, şık bir mini omuz çantasıdır. Hafif yapısı sayesinde yürüyüşlerde ve akşam çıkışlarında yük olmaz.',
     ozellikler: ['Ölçü: 20 x 14 x 6 cm', 'Uzun ve ayarlanabilir askı', 'Mıknatıslı kapak', 'Tek iç cep'],
     yorumlar: [
@@ -34,7 +34,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'omuz-zincir', kategori: 'omuz', ad: 'Zincir Askılı Omuz Çantası', fiyat: 1690, yildiz: 4, stok: true,
-    gorseller: ['images/omuz1.jpg', 'images/omuz2.jpg', 'images/omuz2.jpg'],
+    gorseller: ['images/omuz3.jpg', 'images/omuz1.jpg', 'images/omuz2.jpg'],
     aciklama: 'Metal zincir askısıyla günlük kıyafetlere şıklık katan orta boy omuz çantasıdır. Zincir yastıklı bir şeritle desteklendiği için omuzda rahat durur.',
     ozellikler: ['Ölçü: 24 x 17 x 8 cm', 'Yastıklı metal zincir askı', '2 ana bölme', 'Fermuarlı iç cep'],
     yorumlar: [
@@ -44,7 +44,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'el-kapakli', kategori: 'el', ad: 'Kapaklı El Çantası', fiyat: 1980, yildiz: 5, stok: true,
-    gorseller: ['images/el1.jpg', 'images/el2.jpg', 'images/el1.jpg'],
+    gorseller: ['images/el1.jpg', 'images/el2.jpg', 'images/el3.jpg'],
     aciklama: 'Sade çizgileri ve yapılandırılmış formuyla ofisten akşam yemeğine kadar şıklığını korur. Çift saplı yapısı el çantası olarak taşınmaya uygundur, çıkarılabilir askısıyla omuza da asılabilir.',
     ozellikler: ['Ölçü: 32 x 24 x 12 cm', 'Çift saplı ve çıkarılabilir uzun askı', '2 ana bölme ve 1 fermuarlı cep', 'Metal detaylı sağlam yapı'],
     yorumlar: [
@@ -54,7 +54,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'el-clutch', kategori: 'el', ad: 'Zarf Clutch', fiyat: 690, yildiz: 5, stok: true,
-    gorseller: ['images/el2.jpg', 'images/el1.jpg', 'images/el2.jpg'],
+    gorseller: ['images/el2.jpg', 'images/el3.jpg', 'images/el1.jpg'],
     aciklama: 'Özel günler için tasarlanan zarf model clutch, telefon ve küçük kişisel eşyalarınızı taşımanıza yeter. İsterseniz ince zincirini takarak omuz çantası gibi kullanabilirsiniz.',
     ozellikler: ['Ölçü: 24 x 14 x 3 cm', 'Zarf kapak, mıknatıslı', 'Çıkarılabilir ince zincir', 'Saten astar'],
     yorumlar: [
@@ -64,7 +64,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'sirt-sehir', kategori: 'sirt', ad: 'Şehir Sırt Çantası', fiyat: 1290, yildiz: 5, stok: true,
-    gorseller: ['images/sirt1.jpg', 'images/sirt2.jpg', 'images/sirt1.jpg'],
+    gorseller: ['images/sirt1.jpg', 'images/sirt2.jpg', 'images/sirt3.jpg'],
     aciklama: 'Günlük kullanım için tasarlanmış hafif bir sırt çantasıdır. Yastıklı askıları ve geniş ana gözü sayesinde ders, iş ve kısa gezilerde rahat taşıma sağlar.',
     ozellikler: ['Ölçü: 40 x 28 x 14 cm', 'Yastıklı ayarlanabilir omuz askısı', '15" dizüstü uyumlu bölme', 'Ön fermuarlı cep ve yan su şişesi gözü'],
     yorumlar: [
@@ -74,7 +74,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'sirt-mini', kategori: 'sirt', ad: 'Mini Sırt Çantası', fiyat: 850, yildiz: 4, stok: true,
-    gorseller: ['images/sirt2.jpg', 'images/sirt1.jpg', 'images/sirt2.jpg'],
+    gorseller: ['images/sirt2.jpg', 'images/sirt3.jpg', 'images/sirt1.jpg'],
     aciklama: 'Küçük boyutlu, şık bir sırt çantasıdır. Kısa gezilerde ve şehir içi kullanımda gerekli eşyalarınızı tek ve hafif bir çantada toplar.',
     ozellikler: ['Ölçü: 26 x 20 x 9 cm', 'Ayarlanabilir sırt askıları', 'Ön fermuarlı cep', 'Hafif, su itici kumaş'],
     yorumlar: [
@@ -84,7 +84,7 @@ var URUNLER_VARSAYILAN = [
   },
   {
     id: 'cuzdan-kartlikli', kategori: 'cuzdan', ad: 'Kartlıklı Cüzdan', fiyat: 540, yildiz: 5, stok: true,
-    gorseller: ['images/cuzdan1.jpg', 'images/cuzdan2.jpg', 'images/cuzdan1.jpg'],
+    gorseller: ['images/cuzdan1.jpg', 'images/cuzdan2.jpg', 'images/cuzdan3.jpg'],
     aciklama: 'Cüzdanımız ince yapısıyla çantanızda yer kaplamaz. Düzenli iç bölmeleri sayesinde kartlarınızı, banknotlarınızı ve bozuk paralarınızı tek yerde toplar.',
     ozellikler: ['Ölçü: 19 x 10 x 2 cm', '8 kart gözü', 'Bozuk para bölmesi (fermuarlı)', '2 banknot bölmesi ve yumuşak dokulu suni deri'],
     yorumlar: [
