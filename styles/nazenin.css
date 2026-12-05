@@ -889,3 +889,20 @@ body[data-page="stats"] .row > .col-lg-6:last-child{
 
 /* 4 kategori kutusu (omuz, el, sirt, cuzdan) icin bosluk */
 .promo_container .promo_col{ margin-bottom: 30px; }
+/* ek11: ana sayfa kategori kutulari - farkli boyutlu fotograflar da ayni boyda gorunsun */
+.promo_container .promo_image{
+	position: relative;
+	width: 100%;
+	height: 0;
+	padding-top: 125%;       /* kutu orani 4:5 (daha uzun/kisa istersen 125 degerini degistir) */
+	overflow: hidden;
+}
+.promo_container .promo_image img{
+	position: absolute;
+	top: 0; left: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;       /* fotografi kirparak doldurur, bozmaz */
+	object-position: center;
+}

@@ -20,7 +20,7 @@ var DUYURULAR_VARSAYILAN = [
     "id": "d2",
     "baslik": "Yeni Sezon \"Lale\" Koleksiyonu Satışta",
     "tarih": "2026-11-03",
-    "resim": "images/promo_2.jpg",
+    "resim": "images/lalecanta.jpg",
     "metin": "İlkbahar renklerinden ilham alan Lale koleksiyonu; clutch, cüzdan ve mini çanta modelleriyle mağazamızda ve internet sitemizde. Lookbook dosyasını aşağıdaki bağlantıdan indirebilirsiniz.",
     "ekler": [
       {
@@ -37,7 +37,7 @@ var DUYURULAR_VARSAYILAN = [
     "id": "d3",
     "baslik": "Ücretsiz Kargo Limiti Güncellendi",
     "tarih": "2026-10-25",
-    "resim": "images/extra_1.jpg",
+    "resim": "images/kargolimiti.jpg",
     "metin": "Ekim ayı itibarıyla 750 TL ve üzeri alışverişlerde kargo ücretsizdir. Türkiye genelinde siparişler 1–3 iş günü içinde kargoya verilir.",
     "ekler": []
   },
@@ -45,7 +45,7 @@ var DUYURULAR_VARSAYILAN = [
     "id": "d4",
     "baslik": "Atölye Gezisi: Çantalarımız Nasıl Üretiliyor?",
     "tarih": "2026-10-12",
-    "resim": "images/newsletter.jpg",
+    "resim": "images/yapim.jpg",
     "metin": "Üniversite öğrencileri ve tasarım meraklıları için ücretsiz atölye gezisi düzenliyoruz. Katılım için kayıt formunu doldurmanız yeterli. Kontenjan 20 kişiyle sınırlıdır.",
     "ekler": [
       {
@@ -58,7 +58,7 @@ var DUYURULAR_VARSAYILAN = [
     "id": "d5",
     "baslik": "Bakım Rehberi Yayında: Deri Çantanız Nasıl Temizlenir?",
     "tarih": "2026-09-28",
-    "resim": "images/extra_2.jpg",
+    "resim": "images/cantatemizleme.jpg",
     "metin": "Çantanızın ömrünü uzatmak için hazırladığımız bakım rehberinde nem, leke ve depolama konusunda pratik ipuçları bulabilirsiniz. Rehber PDF olarak indirilebilir.",
     "ekler": [
       {
@@ -71,7 +71,7 @@ var DUYURULAR_VARSAYILAN = [
     "id": "d6",
     "baslik": "Öğrencilere Özel %10 İndirim",
     "tarih": "2026-09-05",
-    "resim": "images/product_12.jpg",
+    "resim": "images/ogrozel.jpg",
     "metin": "Geçerli öğrenci belgesi ile mağazamızdan yapılan alışverişlerde %10 indirim uygulanır. İnternet sitesinden alışverişlerde öğrenci e-posta adresinizi sipariş notuna yazmanız yeterlidir.",
     "ekler": []
   }
